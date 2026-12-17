@@ -1,0 +1,9 @@
+{
+  "uuid": "alertmanager-counters@guillaume-gambs.github.io",
+  "name": "Alertmanager Counters",
+  "description": "Shows counters of active Prometheus Alertmanager alerts in the top bar.\nEach counter queries one Alertmanager instance with its own label matchers. Instances, counters and filters are configured in the preferences.",
+  "shell-version": [ "46", "47", "48", "49", "50", "51" ],
+  "url": "https://github.com/guillaume-gambs/alertmanager-counters-gnome",
+  "settings-schema": "org.gnome.shell.extensions.alertmanager-counters",
+  "version-name": "0.1.0"
+}

@@ -1,0 +1,46 @@
+.am-box {
+  spacing: 8px;
+}
+
+.am-counter {
+  font-weight: bold;
+}
+
+.am-zero { color: #8ff0a4; }
+.am-unknown { color: #9a9996; font-style: italic; }
+.am-active { color: #ffffff; }
+.am-critical { color: #ff7b63; }
+.am-error { color: #ffa348; }
+.am-warning { color: #f9f06b; }
+.am-info { color: #99c1f1; }
+
+.am-menu-header {
+  font-weight: bold;
+}
+
+.am-summary {
+  color: #9a9996;
+  padding-left: 8px;
+}
+
+.am-status {
+  color: #9a9996;
+  font-size: 0.9em;
+}
+
+.am-error-text {
+  color: #ff7b63;
+}
+
+.am-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  margin-right: 6px;
+  background-color: #9a9996;
+}
+
+.am-dot-critical { background-color: #e01b24; }
+.am-dot-error { background-color: #ff7800; }
+.am-dot-warning { background-color: #f6d32d; }
+.am-dot-info { background-color: #3584e4; }

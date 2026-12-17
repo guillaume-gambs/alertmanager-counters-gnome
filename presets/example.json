@@ -1,0 +1,11 @@
+{
+  "instances": [
+    {"id": "local", "name": "local", "url": "http://localhost:9093", "authorization": "", "insecure": false}
+  ],
+  "counters": [
+    {"id": "crit", "label": "crit", "instanceId": "local", "matchers": "severity=\"critical\"",
+     "includeSilenced": false, "includeInhibited": false, "hideWhenZero": false, "notify": true},
+    {"id": "warn", "label": "warn", "instanceId": "local", "matchers": "severity=\"warning\"",
+     "includeSilenced": false, "includeInhibited": false, "hideWhenZero": true, "notify": false}
+  ]
+}

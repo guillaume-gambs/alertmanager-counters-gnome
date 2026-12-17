@@ -1,0 +1,61 @@
+# Alertmanager Counters (GNOME Shell extension)
+
+Counters of active Prometheus Alertmanager alerts in the GNOME top bar.
+Each counter is one query (`/api/v2/alerts` with label matchers) to one Alertmanager.
+Instances, counters, matchers and display are all configured in the preferences.
+
+GNOME Shell 46 to 51.
+
+## Install
+
+```bash
+make install                    # copies src/ to ~/.local/share/gnome-shell/extensions/
+make preset                     # loads presets/example.json into your settings
+# Wayland: log out and back in, then
+gnome-extensions enable alertmanager-counters@guillaume-gambs.github.io
+gnome-extensions prefs  alertmanager-counters@guillaume-gambs.github.io
+```
+
+`make preset` overwrites the configured instances and counters. Use another file with
+`make preset PRESET=path/to/file.json`. Keep your own presets in `presets/private/`, which git ignores.
+
+## What it shows
+
+- Top bar: one value per counter, `label count`, colored after the most severe alert
+  (critical, error, warning, info), green at 0, grey `?` when the instance does not answer
+  and `…` before the first answer.
+- Menu: each counter with its alerts, most severe then most recent first. Clicking a counter
+  or an alert opens the Alertmanager UI with the same filter.
+- Notifications for alerts that enter a counter. The first query after startup only records
+  what is there, so logging in does not raise a burst.
+
+## Settings
+
+| Page | Content |
+|---|---|
+| Counters | label, instance, matchers (`severity="critical", job="node"`, `=~`, `!=`, `!~` accepted), include silenced, include inhibited, hide when zero, notify, test button, order |
+| Instances | name, base URL, optional `Authorization` header, skip TLS verification, test button |
+| General | refresh interval, request timeout, labels on/off, color by severity, alerts per counter in the menu, notifications master switch |
+
+Instances and counters are stored as JSON in the `instances` and `counters` GSettings keys.
+The `Authorization` header is stored in clear in dconf.
+
+## Develop
+
+```bash
+make test        # unit tests of src/lib (gjs, no shell needed)
+make test-live   # plus a live query, LIVE_URL defaults to http://localhost:9093
+make check       # JS syntax
+make pack        # dist/*.shell-extension.zip
+make nested      # throwaway GNOME Shell in a window, no logout needed
+```
+
+`journalctl --user -f -o cat /usr/bin/gnome-shell` shows the extension logs.
+
+## Known gaps
+
+- No translations yet: UI strings are English.
+
+## License
+
+GPL-3.0-or-later, see [LICENSE](LICENSE).

@@ -1,0 +1,3 @@
+src/schemas/gschemas.compiled
+dist/
+presets/private/

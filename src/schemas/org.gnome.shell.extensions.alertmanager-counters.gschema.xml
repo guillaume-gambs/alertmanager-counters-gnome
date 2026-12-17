@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.alertmanager-counters" path="/org/gnome/shell/extensions/alertmanager-counters/">
+
+    <key name="instances" type="s">
+      <default>'[]'</default>
+      <summary>Alertmanager instances</summary>
+      <description>JSON array of {id, name, url, authorization, insecure}</description>
+    </key>
+
+    <key name="counters" type="s">
+      <default>'[]'</default>
+      <summary>Counters</summary>
+      <description>JSON array of {id, label, instanceId, matchers, includeSilenced, includeInhibited, hideWhenZero, notify}. Order is the display order.</description>
+    </key>
+
+    <key name="refresh-interval" type="i">
+      <default>60</default>
+      <range min="10" max="3600"/>
+      <summary>Refresh interval</summary>
+      <description>Seconds between two queries of every counter</description>
+    </key>
+
+    <key name="request-timeout" type="i">
+      <default>10</default>
+      <range min="2" max="60"/>
+      <summary>Request timeout</summary>
+      <description>Seconds before a query to Alertmanager is abandoned</description>
+    </key>
+
+    <key name="show-labels" type="b">
+      <default>true</default>
+      <summary>Show counter labels</summary>
+      <description>Display the counter label next to its value in the top bar</description>
+    </key>
+
+    <key name="color-by-severity" type="b">
+      <default>true</default>
+      <summary>Color by severity</summary>
+      <description>Color each counter after the most severe alert it contains</description>
+    </key>
+
+    <key name="notify-new-alerts" type="b">
+      <default>true</default>
+      <summary>Notify new alerts</summary>
+      <description>Send a desktop notification when an alert appears in a counter that has notifications enabled</description>
+    </key>
+
+    <key name="menu-max-alerts" type="i">
+      <default>15</default>
+      <range min="1" max="100"/>
+      <summary>Alerts listed per counter</summary>
+      <description>Maximum number of alerts listed under each counter in the drop-down menu</description>
+    </key>
+
+  </schema>
+</schemalist>
