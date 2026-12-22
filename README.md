@@ -6,6 +6,10 @@ Instances, counters, matchers and display are all configured in the preferences.
 
 GNOME Shell 46 to 51.
 
+<p align="center">
+  <img src="docs/screenshots/menu.png" alt="Three counters in the top bar (crit 3, api 1, warn 4) and the drop-down menu listing their alerts" width="507">
+</p>
+
 ## Install
 
 ```bash
@@ -30,6 +34,12 @@ gnome-extensions prefs  alertmanager-counters@guillaume-gambs.github.io
   what is there, so logging in does not raise a burst.
 
 ## Settings
+
+| Counters | Instances | General |
+|---|---|---|
+| ![Counters page: one counter expanded with its label, instance, matchers, switches and test result](docs/screenshots/prefs-counters.png) | ![Instances page: one Alertmanager on localhost with a successful connection test](docs/screenshots/prefs-instances.png) | ![General page: polling, display and notification settings](docs/screenshots/prefs-general.png) |
+
+The screenshots use a mock Alertmanager on localhost with made-up alerts.
 
 | Page | Content |
 |---|---|
