@@ -35,9 +35,15 @@ uninstall:
 preset: schemas
 	gjs -m scripts/load-preset.js src/schemas $(PRESET)
 
-pack: schemas
+# The zip uploaded to extensions.gnome.org. Plain zip rather than
+# "gnome-extensions pack", so that CI runners need no GNOME Shell.
+# No gschemas.compiled: the shell compiles schemas itself since GNOME 44.
+pack:
 	mkdir -p dist
-	cd src && gnome-extensions pack --force --out-dir=../dist --extra-source=lib .
+	rm -f $(DIST)
+	cd src && zip -qr ../$(DIST) . -x 'schemas/gschemas.compiled'
+	zip -qj $(DIST) LICENSE
+	@unzip -l $(DIST)
 
 # Throwaway GNOME Shell in a window, to try a change without logging out
 nested: install

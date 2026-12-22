@@ -4,8 +4,6 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 import Soup from 'gi://Soup?version=3.0';
 
-Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
-
 export const SEVERITIES = ['critical', 'error', 'warning', 'info'];
 
 const MATCHER_RE = /([a-zA-Z_][a-zA-Z0-9_]*)\s*(=~|!~|!=|=)\s*"((?:[^"\\]|\\.)*)"/y;
@@ -119,6 +117,9 @@ export function countBySeverity(alerts) {
 
 export class AlertmanagerClient {
     constructor() {
+        // Done here rather than at module load: nothing may change before enable().
+        // Idempotent, so creating several clients is harmless.
+        Gio._promisify(Soup.Session.prototype, 'send_and_read_async', 'send_and_read_finish');
         this._session = new Soup.Session({
             user_agent: 'gnome-alertmanager-counters',
             timeout: 10,

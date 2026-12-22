@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check, test and pack
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install gjs, Soup 3 and GLib tools
+        run: sudo apt-get update && sudo apt-get install -y gjs gir1.2-soup-3.0 libglib2.0-bin zip
+
+      - name: Validate metadata.json
+        run: python3 -c "import json; json.load(open('src/metadata.json'))"
+
+      - name: JavaScript syntax
+        run: make check
+
+      - name: Compile GSettings schema
+        run: make schemas
+
+      - name: Unit tests
+        run: make test
+
+      - name: Pack
+        run: make pack
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension-zip
+          path: dist/*.zip
+          if-no-files-found: error

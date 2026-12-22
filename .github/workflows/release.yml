@@ -1,0 +1,65 @@
+name: Release
+
+# Push a tag matching version-name in src/metadata.json, e.g. v0.2.0:
+#   1. builds the zip and attaches it to a GitHub release
+#   2. uploads it to extensions.gnome.org, after approval if the
+#      "extensions.gnome.org" environment has required reviewers
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and attach to the GitHub release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y gjs gir1.2-soup-3.0 libglib2.0-bin zip
+
+      - name: Tag must match version-name
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('src/metadata.json'))['version-name'])")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match version-name ${version} in src/metadata.json"
+            exit 1
+          fi
+
+      - name: Check, test and pack
+        run: make check schemas test pack
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip --title "$GITHUB_REF_NAME" --generate-notes
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension-zip
+          path: dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Upload to extensions.gnome.org
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: extensions.gnome.org
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: extension-zip
+          path: dist
+
+      - name: Upload
+        env:
+          EGO_USERNAME: ${{ secrets.EGO_USERNAME }}
+          EGO_PASSWORD: ${{ secrets.EGO_PASSWORD }}
+        run: python3 scripts/ego-upload.py --accept-tos dist/*.zip

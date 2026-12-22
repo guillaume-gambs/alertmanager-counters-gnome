@@ -62,6 +62,18 @@ make nested      # throwaway GNOME Shell in a window, no logout needed
 
 `journalctl --user -f -o cat /usr/bin/gnome-shell` shows the extension logs.
 
+## Release
+
+1. Bump `version-name` in `src/metadata.json`, commit.
+2. Tag and push: `git tag v0.2.0 && git push origin v0.2.0`. The tag must match `version-name`.
+3. The `Release` workflow tests, builds the zip, attaches it to a GitHub release, then uploads it
+   to extensions.gnome.org with `scripts/ego-upload.py`. Every upload still goes through the
+   extensions.gnome.org human review before users get it.
+
+One-time setup: in the repository settings, create an environment named `extensions.gnome.org`
+(add yourself as required reviewer to approve each upload), and give it the secrets
+`EGO_USERNAME` and `EGO_PASSWORD` of your extensions.gnome.org account.
+
 ## Known gaps
 
 - No translations yet: UI strings are English.
