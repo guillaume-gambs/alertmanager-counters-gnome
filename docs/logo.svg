@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5a8c"/>
+      <stop offset="1" stop-color="#2c3659"/>
+    </linearGradient>
+    <linearGradient id="bell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#deddda"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="12" width="112" height="108" rx="22" fill="#1e2540"/>
+  <rect x="8" y="8" width="112" height="104" rx="22" fill="url(#bg)"/>
+
+  <!-- Smaller bell, upper part -->
+  <g transform="translate(64 16) scale(0.72) translate(-64 -24)">
+    <path fill="url(#bell)" d="
+      M64 24c-3.3 0-6 2.7-6 6v1.6C46.6 34.4 38 44.6 38 57v15.5l-7.2 9.4c-1.5 2-.1 4.9 2.4 4.9h61.6
+      c2.5 0 3.9-2.9 2.4-4.9L90 72.5V57c0-12.4-8.6-22.6-20-25.4V30c0-3.3-2.7-6-6-6z"/>
+    <path fill="#deddda" d="M54.5 91.5h19c0 5.2-4.3 9.5-9.5 9.5s-9.5-4.3-9.5-9.5z"/>
+  </g>
+
+  <!-- Row of three counters, as in the top bar -->
+  <rect x="16" y="78" width="96" height="26" rx="13" fill="#1a1d2b"/>
+  <rect x="23" y="84" width="24" height="14" rx="7" fill="#e01b24"/>
+  <rect x="52" y="84" width="24" height="14" rx="7" fill="#ff7800"/>
+  <rect x="81" y="84" width="24" height="14" rx="7" fill="#f6d32d"/>
+</svg>

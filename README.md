@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="96" align="right">
+
 # Alertmanager Counters (GNOME Shell extension)
 
 Counters of active Prometheus Alertmanager alerts in the GNOME top bar.
