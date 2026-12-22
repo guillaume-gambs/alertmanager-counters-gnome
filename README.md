@@ -4,7 +4,7 @@ Counters of active Prometheus Alertmanager alerts in the GNOME top bar.
 Each counter is one query (`/api/v2/alerts` with label matchers) to one Alertmanager.
 Instances, counters, matchers and display are all configured in the preferences.
 
-GNOME Shell 46 to 51.
+GNOME Shell 49 to 51.
 
 <p align="center">
   <img src="docs/screenshots/menu.png" alt="Three counters in the top bar (crit 3, api 1, warn 4) and the drop-down menu listing their alerts" width="507">
